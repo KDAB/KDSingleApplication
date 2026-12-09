@@ -51,7 +51,7 @@ jobs:
 
       - name: Make sure MSVC is found when Ninja generator is in use
         if: ${{ runner.os == 'Windows' }}
-        uses: ilammy/msvc-dev-cmd@v1
+        uses: KDABLabs/msvc-dev-cmd-action@v3
 
       - name: Configure project
         run: >
@@ -97,7 +97,7 @@ jobs:
     - name: Build FreeBSD
       env:
         QT_QPA_PLATFORM: offscreen
-      uses: vmactions/freebsd-vm@v1.4.5
+      uses: vmactions/freebsd-vm@v1.6.0
       with:
         usesh: true
         mem: 4096
