@@ -11,6 +11,7 @@ add_executable(
     simpletest
     ${simpletest_SRCS}
 )
+kdsingleapplication_set_compiler_flags(simpletest)
 target_link_libraries(
     simpletest Qt::Widgets kdsingleapplication
 )

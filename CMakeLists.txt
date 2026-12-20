@@ -113,29 +113,41 @@ endif()
 
 include(KDQtInstallPaths) #to set QT_INSTALL_FOO variables
 
-add_definitions(
-    -DQT_NO_CAST_TO_ASCII
-    -DQT_NO_CAST_FROM_ASCII
-    -DQT_NO_URL_CAST_FROM_STRING
-    -DQT_NO_CAST_FROM_BYTEARRAY
-    -DQT_NO_SIGNALS_SLOTS_KEYWORDS
-    -DQT_USE_QSTRINGBUILDER
-    -DQT_NO_NARROWING_CONVERSIONS_IN_CONNECT
-    -DQT_NO_KEYWORDS
-    -DQT_DISABLE_DEPRECATED_BEFORE=0x051200
-    -DQT_NO_FOREACH
-)
+# Sets the project-wide compile definitions and warnings on the given target
+function(kdsingleapplication_set_compiler_flags target)
+    target_compile_definitions(
+        ${target}
+        PRIVATE QT_NO_CAST_TO_ASCII
+                QT_NO_CAST_FROM_ASCII
+                QT_NO_URL_CAST_FROM_STRING
+                QT_NO_CAST_FROM_BYTEARRAY
+                QT_NO_SIGNALS_SLOTS_KEYWORDS
+                QT_USE_QSTRINGBUILDER
+                QT_NO_NARROWING_CONVERSIONS_IN_CONNECT
+                QT_NO_KEYWORDS
+                QT_DISABLE_DEPRECATED_BEFORE=0x051200
+                QT_NO_FOREACH
+    )
+    if(NOT MSVC)
+        # Strict iterators can't be used on Windows with MSVC (for Qt<5.13) as they lead
+        # to a link error when application code iterates over a QVector<QPoint> for instance,
+        # unless Qt itself was also built with strict iterators.
+        # See example at https://bugreports.qt.io/browse/AUTOSUITE-946
+        target_compile_definitions(${target} PRIVATE QT_STRICT_ITERATORS)
+    endif()
+    if(${PROJECT_NAME}_DEVELOPER_MODE)
+        target_compile_definitions(${target} PRIVATE QT_FORCE_ASSERTS)
+        if(NOT MSVC)
+            target_compile_options(${target} PRIVATE -Wall -Wextra -Werror -Wshadow)
+        endif()
+    endif()
+endfunction()
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 if(NOT MSVC)
-    # Strict iterators can't be used on Windows with MSVC (for Qt<5.13) as they lead
-    # to a link error when application code iterates over a QVector<QPoint> for instance,
-    # unless Qt itself was also built with strict iterators.
-    # See example at https://bugreports.qt.io/browse/AUTOSUITE-946
-    add_definitions(-DQT_STRICT_ITERATORS)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wunused-parameter")
 endif()
 
@@ -143,13 +155,6 @@ endif()
 set(CMAKE_C_VISIBILITY_PRESET hidden)
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 set(CMAKE_VISIBILITY_INLINES_HIDDEN 1)
-
-if(${PROJECT_NAME}_DEVELOPER_MODE)
-    add_definitions(-DQT_FORCE_ASSERTS)
-    if(NOT MSVC)
-        add_compile_options(-Wall -Wextra -Werror -Wshadow)
-    endif()
-endif()
 
 # setup default install locations
 include(KDInstallLocation)
@@ -200,7 +205,6 @@ add_subdirectory(src)
 
 if(${PROJECT_NAME}_TESTS)
     enable_testing()
-    add_definitions(-DKDSINGLEAPPLICATION_BINARY_DIR="${CMAKE_BINARY_DIR}/bin/")
     add_subdirectory(tests)
 endif()
 if(${PROJECT_NAME}_EXAMPLES)

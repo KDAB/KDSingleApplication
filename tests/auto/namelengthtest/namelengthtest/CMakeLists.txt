@@ -11,6 +11,7 @@ add_executable(
     namelengthtest
     ${namelengthtest_SRCS}
 )
+kdsingleapplication_set_compiler_flags(namelengthtest)
 target_link_libraries(
     namelengthtest Qt::Widgets kdsingleapplication
 )

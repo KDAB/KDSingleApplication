@@ -6,13 +6,12 @@
 #
 # Contact KDAB at <info@kdab.com> for commercial licensing options.
 #
-include_directories(${CMAKE_SOURCE_DIR}/src)
-include_directories(${CMAKE_CURRENT_BINARY_DIR})
-
 add_executable(
     tst_namelengthtest
     ../tst_namelengthtest.cpp
 )
+target_compile_definitions(tst_namelengthtest PRIVATE KDSINGLEAPPLICATION_BINARY_DIR="${CMAKE_BINARY_DIR}/bin/")
+kdsingleapplication_set_compiler_flags(tst_namelengthtest)
 target_link_libraries(
     tst_namelengthtest Qt::Test
 )

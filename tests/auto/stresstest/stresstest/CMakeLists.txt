@@ -11,6 +11,7 @@ add_executable(
     stresstest
     ${stresstest_SRCS}
 )
+kdsingleapplication_set_compiler_flags(stresstest)
 target_link_libraries(
     stresstest Qt::Widgets kdsingleapplication
 )

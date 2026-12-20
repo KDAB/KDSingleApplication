@@ -22,6 +22,7 @@ endif()
 add_library(
     KDAB::kdsingleapplication ALIAS kdsingleapplication
 )
+kdsingleapplication_set_compiler_flags(kdsingleapplication)
 set_target_properties(
     kdsingleapplication
     PROPERTIES VERSION ${${PROJECT_NAME}_VERSION}
