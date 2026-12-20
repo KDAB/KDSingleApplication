@@ -11,6 +11,7 @@ add_executable(
     widgetsingleapplication
     ${widgetsingleapplication_SRCS}
 )
+kdsingleapplication_set_compiler_flags(widgetsingleapplication)
 target_link_libraries(
     widgetsingleapplication Qt${QT_VERSION_MAJOR}::Widgets kdsingleapplication
 )

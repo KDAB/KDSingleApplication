@@ -11,6 +11,7 @@ add_executable(
     disconnectduringreadtest
     ${disconnectduringreadtest_SRCS}
 )
+kdsingleapplication_set_compiler_flags(disconnectduringreadtest)
 target_link_libraries(
     disconnectduringreadtest Qt::Widgets kdsingleapplication
 )
